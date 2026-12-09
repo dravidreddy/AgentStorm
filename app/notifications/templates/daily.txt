@@ -1,0 +1,33 @@
+{{ content.subject }}
+Date: {{ briefing_date }} ({{ timezone_name }})
+============================================================
+{% if content.fallback_used %}
+[NOTE: Generated using deterministic factual fallback]
+{% endif %}
+EXECUTIVE SUMMARY
+-----------------
+{{ content.executive_summary }}
+
+{% for section in content.sections %}
+{{ section.title | upper }}
+{{ '-' * (section.title | length) }}
+{% for entry in section.items %}
+* {{ entry.title }} [{{ entry.recommendation.value | upper }} | {{ entry.development_type }}]{% if entry.related_projects %} (Projects: {{ entry.related_projects | join(', ') }}){% endif %}
+  What happened: {{ entry.what_happened }}
+  Why it matters: {{ entry.why_it_matters }}
+  Should you explore it? {{ entry.should_explore }}
+{% if entry.verified_facts %}  Verified facts: {{ entry.verified_facts[:3] | join('; ') }}
+{% endif %}  Source: {{ entry.source_url }}
+
+{% endfor %}
+{% endfor %}
+{% if content.worth_exploring_today %}
+WHAT IS WORTH EXPLORING TODAY
+-----------------------------
+{% for item in content.worth_exploring_today %}
+- {{ item }}
+{% endfor %}
+{% endif %}
+
+--
+AgentStorm | Generated {{ generated_at_utc }}

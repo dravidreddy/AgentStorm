@@ -1,0 +1,6 @@
+Definitely not now.
+1. We need to create a personal agent in the first versions and make it to send a personalized mails about the information based on my interests.
+
+Later in the coming days...
+2. Create a public repository where people can fork it use their own api keys and directly host their own agent where ever they want.
+3. Host another agent as a generalized agent where the above repository webpage will let people subscribe to that updates email to get email if they want a general one and if they need personalized one they use that repo and mention clearly in the readme to where and all they have to make changes so that it can be personalized from changing the weights of the sources to the changing the interests in the research prompts and adding new sources.

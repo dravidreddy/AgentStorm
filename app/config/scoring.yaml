@@ -1,0 +1,11 @@
+weights:
+  personal_relevance: 0.25
+  technical_usefulness: 0.25
+  community_traction: 0.20
+  source_credibility: 0.15
+  novelty_recency: 0.15
+
+thresholds:
+  high_priority: 80
+  worth_including: 65
+  research_selectively: 50

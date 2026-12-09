@@ -1,0 +1,39 @@
+# Starter personal interest profile (copy to interests.local.yaml for private overrides)
+interests:
+  - agentic_ai
+  - multi_agent_systems
+  - llm_infrastructure
+  - mcp
+  - a2a
+  - rag
+  - vector_databases
+  - open_source_ai
+  - model_evaluation
+  - multimodal_ai
+
+preferred_categories:
+  - model
+  - agent_framework
+  - developer_tool
+  - infrastructure
+  - open_source
+  - research
+
+preferred_depth: technical
+
+excluded_topics: []
+
+projects:
+  - name: CreatorIQ
+    technologies:
+      - llm
+      - content_generation
+      - agentic_workflows
+
+  - name: Watchout AI
+    technologies:
+      - langgraph
+      - multi_agent_systems
+      - tool_calling
+      - travel_planning
+      - Information_Extraction

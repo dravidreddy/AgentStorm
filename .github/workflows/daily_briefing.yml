@@ -1,0 +1,65 @@
+name: AgentStorm Daily Intelligence
+
+on:
+  schedule:
+    # 8:00 AM IST (UTC+05:30) == 02:30 UTC daily
+    - cron: "30 2 * * *"
+
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run pipeline without sending email"
+        required: false
+        default: false
+        type: boolean
+      since_hours:
+        description: "Collection lookback window in hours"
+        required: false
+        default: "24"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agentstorm-daily
+  cancel-in-progress: false
+
+jobs:
+  daily-intelligence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run AgentStorm Daily Pipeline
+        env:
+          APP_ENV: production
+          APP_TIMEZONE: Asia/Kolkata
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          GITHUB_TOKEN: ${{ secrets.GH_API_TOKEN }}
+          LLM_PROVIDER: gemini
+          LLM_MODEL: ${{ secrets.LLM_MODEL || 'gemini-3.5-flash-lite' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          USER_EMAIL: ${{ secrets.USER_EMAIL }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m app.main --migrate --collect --briefing --since-hours "${{ inputs.since_hours || '24' }}"
+          else
+            python -m app.main --migrate --run-daily --since-hours "${{ inputs.since_hours || '24' }}"
+          fi

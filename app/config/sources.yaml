@@ -1,0 +1,107 @@
+# External source configuration for AgentStorm collectors
+github:
+  enabled: true
+  base_url: https://api.github.com
+  topics:
+    - agent
+    - llm
+    - rag
+    - mcp
+    - inference
+    - a2a
+  per_page: 25
+  max_pages: 1
+  min_stars: 10
+  fetch_latest_releases: true
+  max_release_lookups: 15
+
+huggingface:
+  enabled: true
+  base_url: https://huggingface.co/api
+  models_limit: 40
+  datasets_limit: 15
+  spaces_limit: 15
+  include_datasets: true
+  include_spaces: true
+
+hackernews:
+  enabled: true
+  base_url: https://hacker-news.firebaseio.com/v0
+  story_feeds:
+    - topstories
+    - beststories
+    - newstories
+  max_items_per_feed: 35
+  min_score: 10
+  max_concurrency: 10
+  keywords:
+    - ai
+    - llm
+    - gpt
+    - claude
+    - gemini
+    - deepseek
+    - llama
+    - qwen
+    - mistral
+    - agent
+    - agentic
+    - mcp
+    - rag
+    - inference
+    - embedding
+    - vector
+    - transformer
+    - benchmark
+    - quantization
+    - vllm
+    - ollama
+    - huggingface
+    - arxiv
+    - open source
+    - compiler
+    - sdk
+    - cli
+    - developer tool
+    - machine learning
+    - neural
+    - multimodal
+
+arxiv:
+  enabled: true
+  base_url: https://export.arxiv.org/api/query
+  categories:
+    - cs.AI
+    - cs.LG
+    - cs.CL
+    - cs.MA
+    - cs.CV
+  max_results: 40
+  page_size: 40
+  request_delay_seconds: 3.0
+
+rss:
+  enabled: true
+  max_entries_per_feed: 25
+  # Official feeds verified live (Anthropic, Meta AI, and DeepSeek currently lack native XML feeds)
+  feeds:
+    - name: OpenAI News
+      organization: OpenAI
+      url: https://openai.com/news/rss.xml
+      enabled: true
+    - name: Google DeepMind Blog
+      organization: Google DeepMind
+      url: https://deepmind.google/blog/rss.xml
+      enabled: true
+    - name: Google AI Blog
+      organization: Google
+      url: https://blog.google/innovation-and-ai/technology/ai/rss/
+      enabled: true
+    - name: NVIDIA Blog
+      organization: NVIDIA
+      url: https://blogs.nvidia.com/feed/
+      enabled: true
+    - name: NVIDIA Developer Blog
+      organization: NVIDIA
+      url: https://developer.nvidia.com/blog/feed/
+      enabled: true

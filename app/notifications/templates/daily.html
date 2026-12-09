@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ content.subject }}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111827;line-height:1.55;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4f5f7;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:640px;background-color:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;">
+          <!-- Header -->
+          <tr>
+            <td style="background-color:#0f172a;padding:24px 28px;color:#f8fafc;">
+              <div style="font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#94a3b8;font-weight:600;">
+                AgentStorm Daily Intelligence
+              </div>
+              <h1 style="margin:6px 0 4px 0;font-size:22px;line-height:1.3;color:#ffffff;">
+                {{ content.subject }}
+              </h1>
+              <div style="font-size:13px;color:#cbd5e1;">
+                {{ briefing_date }} &middot; {{ timezone_name }}
+              </div>
+            </td>
+          </tr>
+
+          <!-- Fallback Warning Banner -->
+          {% if content.fallback_used %}
+          <tr>
+            <td style="background-color:#fffbeb;border-bottom:1px solid #fde68a;padding:12px 28px;font-size:13px;color:#92400e;">
+              <strong>Factual Fallback Mode:</strong> Generated from deterministic ranking and verified source metadata.
+            </td>
+          </tr>
+          {% endif %}
+
+          <!-- Executive Summary -->
+          <tr>
+            <td style="padding:24px 28px 16px 28px;border-bottom:1px solid #e5e7eb;">
+              <h2 style="margin:0 0 8px 0;font-size:15px;text-transform:uppercase;letter-spacing:0.6px;color:#475569;">
+                Executive Summary
+              </h2>
+              <p style="margin:0;font-size:15px;color:#1f2937;">
+                {{ content.executive_summary }}
+              </p>
+            </td>
+          </tr>
+
+          <!-- Sections -->
+          {% if content.sections %}
+            {% for section in content.sections %}
+            <tr>
+              <td style="padding:20px 28px 8px 28px;">
+                <h2 style="margin:0 0 14px 0;font-size:17px;color:#0f172a;border-bottom:2px solid #e2e8f0;padding-bottom:6px;">
+                  {{ section.title }}
+                </h2>
+                {% for entry in section.items %}
+                <div style="margin-bottom:18px;padding:14px 16px;background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;">
+                  <div style="margin-bottom:8px;">
+                    <span style="font-size:16px;font-weight:700;color:#0f172a;">
+                      {{ entry.title }}
+                    </span>
+                    <span style="display:inline-block;margin-left:6px;padding:2px 8px;font-size:11px;font-weight:600;text-transform:uppercase;border-radius:999px;background-color:#dbeafe;color:#1e40af;">
+                      {{ entry.recommendation.value }}
+                    </span>
+                    <span style="display:inline-block;margin-left:4px;padding:2px 8px;font-size:11px;font-weight:600;border-radius:999px;background-color:#e2e8f0;color:#334155;">
+                      {{ entry.development_type | replace('_', ' ') }}
+                    </span>
+                  </div>
+
+                  {% if entry.related_projects %}
+                  <div style="margin-bottom:8px;font-size:12px;color:#0f766e;font-weight:600;">
+                    Projects: {{ entry.related_projects | join(', ') }}
+                  </div>
+                  {% endif %}
+
+                  <p style="margin:0 0 6px 0;font-size:14px;color:#1f2937;">
+                    <strong>What happened:</strong> {{ entry.what_happened }}
+                  </p>
+                  <p style="margin:0 0 6px 0;font-size:14px;color:#1f2937;">
+                    <strong>Why it matters:</strong> {{ entry.why_it_matters }}
+                  </p>
+                  <p style="margin:0 0 10px 0;font-size:14px;color:#1f2937;">
+                    <strong>Should you explore it?</strong> {{ entry.should_explore }}
+                  </p>
+
+                  {% if entry.verified_facts %}
+                  <ul style="margin:0 0 10px 18px;padding:0;font-size:13px;color:#334155;">
+                    {% for fact in entry.verified_facts[:3] %}
+                    <li style="margin-bottom:2px;">{{ fact }}</li>
+                    {% endfor %}
+                  </ul>
+                  {% endif %}
+
+                  <div style="font-size:13px;">
+                    <a href="{{ entry.source_url }}" style="color:#2563eb;text-decoration:none;font-weight:600;">
+                      View Primary Source &rarr;
+                    </a>
+                  </div>
+                </div>
+                {% endfor %}
+              </td>
+            </tr>
+            {% endfor %}
+          {% endif %}
+
+          <!-- Worth Exploring Today -->
+          {% if content.worth_exploring_today %}
+          <tr>
+            <td style="padding:16px 28px 24px 28px;border-top:1px solid #e5e7eb;background-color:#f8fafc;">
+              <h2 style="margin:0 0 10px 0;font-size:15px;text-transform:uppercase;letter-spacing:0.6px;color:#475569;">
+                What Is Worth Exploring Today
+              </h2>
+              <ul style="margin:0 0 0 18px;padding:0;font-size:14px;color:#1f2937;">
+                {% for item in content.worth_exploring_today %}
+                <li style="margin-bottom:4px;">{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </td>
+          </tr>
+          {% endif %}
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:16px 28px;background-color:#f1f5f9;font-size:12px;color:#64748b;text-align:center;">
+              AgentStorm &middot; Personal AI Technology Intelligence &middot; Generated {{ generated_at_utc }}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
