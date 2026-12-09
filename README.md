@@ -2,9 +2,6 @@
 
 A personal AI intelligence agent that collects, deduplicates, ranks, researches, and emails you daily AI releases, open-source tools, models, and research papers tailored to your interests and active projects.
 
-> Looking for the full internal build specification & milestone log? See [READMEforME.md](READMEforME.md).  
-> Looking for future multi-user / hosted plans? See [FutureImprovements.txt](FutureImprovements.txt) and the [Roadmap](#roadmap--future-improvements) below.
-
 ---
 
 ## How AgentStorm Works
@@ -216,7 +213,7 @@ pytest -v
 
 ## Roadmap & Future Improvements
 
-Planned next steps tracked in [FutureImprovements.txt](FutureImprovements.txt) and [READMEforME.md](READMEforME.md):
+Planned next steps:
 
 - **Evaluation & Refinement (Milestone 6):** Track open/click feedback signals, measure duplicate-prevention and grounding accuracy over multi-week runs, and tune ranking weights and source thresholds systematically.
 - **Public Forkable Self-Hosting (Ready Today):** Clear configuration & prompt separation so developers can fork the repo, bring their own API keys, customize source weights/interests/prompts, and deploy on GitHub Actions or any Python host.

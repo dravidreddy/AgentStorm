@@ -22,6 +22,10 @@ env/
 # Personal local configuration overrides (keep private profile out of public repo)
 app/config/interests.local.yaml
 
+# Local-only notes and internal blueprint
+READMEforME.md
+FutureImprovements.txt
+
 # Logs and local artifacts
 *.log
 logs/
